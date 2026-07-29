@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun --watch src/index.ts",
-    "start": "bun src/index.ts",
+    "start": "bunx prisma migrate deploy && bun src/index.ts",
     "test": "bun test",
     "migrate": "bun src/db/migrate.ts"
   },
