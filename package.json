@@ -11,6 +11,7 @@
     "migrate": "bun src/db/migrate.ts"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "express": "^4.19.2",
     "pg": "^8.12.0"

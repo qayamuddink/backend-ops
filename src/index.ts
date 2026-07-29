@@ -1,7 +1,7 @@
 import express from 'express';
 import { requestLogger } from './middleware/logger.ts';
 import { errorHandler } from './middleware/errorHandler.ts';
-import { checkDatabaseHealth, pool } from './config/database.ts';
+import { checkDatabaseHealth, prisma } from './config/database.ts';
 import { TaskRepository } from './repositories/taskRepository.ts';
 import { TaskService } from './services/taskService.ts';
 import { TaskHandler } from './handlers/taskHandler.ts';
@@ -71,12 +71,12 @@ function shutdown(signal: string) {
     console.log(`[${new Date().toISOString()}] Express server closed. No longer accepting requests.`);
 
     try {
-      // Step B: Gracefully end the PG connection pool
-      await pool.end();
-      console.log(`[${new Date().toISOString()}] Database connection pool closed.`);
+      // Step B: Gracefully disconnect Prisma Client
+      await prisma.$disconnect();
+      console.log(`[${new Date().toISOString()}] Database connection closed.`);
       process.exit(0);
     } catch (err) {
-      console.error(`[${new Date().toISOString()}] Error during database pool shutdown:`, err);
+      console.error(`[${new Date().toISOString()}] Error during database shutdown:`, err);
       process.exit(1);
     }
   });
