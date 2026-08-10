@@ -16,4 +16,17 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
+# IDE and AI Tooling
+.claude/
+.windsurf/
+.vscode/
+.idea/
+.gemini/
+.agents/
+
+# Local binaries
+bin/
+
 /src/generated/prisma
+
+
